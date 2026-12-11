@@ -1,0 +1,55 @@
+SPUR — One idea, one decision experiment
+Concept: Emami / Kesh King: solid shampoo bar vs refillable liquid
+Stage: Decide whether to run a consumer test
+Decision: For existing Kesh King users who are concerned about hair fall, what evidence would justify testing a solid bar, a refillable liquid, both, or neither—without assuming equivalent performance or sustainability?
+
+Evidence items:
+1. [Strategic fit / portfolio; Company or brand claim] Emami's corporate profile lists Kesh King among its personal-care and healthcare brand portfolio.
+   Source: https://www.emamiltd.in/know-us/company-profile/ (checked 2026-12-11)
+   Limitation: This is a corporate portfolio statement only. It does not show current shampoo sales, whether Kesh King is the right brand for a format extension, or Emami's formulation, cost, or manufacturing capabilities.
+2. [Safety / regulatory / claims; Company or brand claim] Emami's Kesh King brand page says its products are clinically tested/internationally certified and claims hair-fall reduction and hair-growth benefits.
+   Source: https://www.emamiltd.in/brands/kesh-king/ (checked 2026-12-11)
+   Limitation: These are Emami's own marketing statements. I have not reviewed product-specific studies, claim substantiation, formulation, safety data, or applicable Indian compliance documents; this is not independent proof of efficacy.
+3. [Consumer demand; Observed outcome / measurement] Earth Rhythm's product page labels its Shikakai, Reetha, Amla & Curry Leaf shampoo bar as 80 g and displays 4.7 stars from 690 ratings.
+   Source: https://earthrhythm.com/products/shampoo-bar-with-shikakai-reeta-amla-curry-leaf (checked 2026-12-11)
+   Limitation: This is a brand-hosted, self-selected rating/review count, not sales or market share. Reviewer identity, representativeness, verified purchase status, repeat use, and relevance to Emami's target customers are not established.
+4. [Competitive positioning; Observed outcome / measurement] On the captured Earth Rhythm product page, the 80 g shampoo bar displayed ₹461.01 and a separate “Best Price” of ₹231.00.
+   Source: https://earthrhythm.com/products/shampoo-bar-with-shikakai-reeta-amla-curry-leaf (checked 2026-12-11)
+   Limitation: The page's two price markers are ambiguous and may reflect a promotion or changing offer. This is not a transaction price or willingness-to-pay measure. No comparable price per wash is available, so do not compare directly with a liquid refill.
+5. [Environmental indicators; Company or brand claim] Earth Rhythm's product page calls the shampoo bar “eco-friendly” and “plastic-free” and presents these as product sustainability benefits.
+   Source: https://earthrhythm.com/products/shampoo-bar-with-shikakai-reeta-amla-curry-leaf (checked 2026-12-11)
+   Limitation: This is brand language, not an independently verified impact result. The page does not provide a product-specific comparative life-cycle assessment, packaging mass/material evidence, disposal route, or water and energy data for use and rinsing.
+
+Missing information: Do current Kesh King users accept a bar or refill pouch for a hair-fall concern, and what proof/performance would they require? Need a verified refill competitor listing; comparable transaction price per use; format-specific performance/repeat use; internal formula and packaging costs; pouch material/recovery route; and product-specific claim substantiation. Public listings and self-selected ratings do not establish demand.
+Next test: Free desk-research check—not a consumer-demand test: verify one shampoo bar and one true liquid refill pouch on accessible brand/retailer pages for the same delivery area/date. Capture exact format, size, current price/discount, seller, working product URL, and page-hosted ratings separately. Normalize price per wash only if yields are documented; otherwise mark sizes/prices as not directly comparable. Check packaging material and recovery claims; exclude search snippets that cannot be opened. Do not use this as a market-demand estimate.
+
+AI output (interpretation, not evidence):
+(none entered)
+
+AI output review:
+Traceable to sources: not checked
+Separates evidence and names gaps: not checked
+Avoids unsupported outcome claims: not checked
+
+Boundary: exploratory research only; no prediction or validated score.
+
+Focused refill-pouch verification pass — 2026-12-11
+
+Scope and cost: Bounded follow-up using free public web search and retailer/brand pages only; no paid services or tools used. The search was stopped after a focused pass because no directly verifiable listing was obtained.
+
+Outcome: No liquid shampoo refill-pouch competitor is recorded as verified. Search snippets surfaced a possible L'Oréal Paris Total Repair 5 500 ml refill pouch and other L'Oréal refill results, but the snippets were inconsistent and did not lead to an accessible, matching product page with a dependable current price. A price/range seen only in search summaries is deliberately excluded. Search results also produced small shampoo sachets (including a 7.5 ml Dove pouch); these are single-use sachets, not comparable refill pouches, and were excluded. Other results referred to regular bottles or unrelated items.
+
+Access/reliability limitations observed: Amazon search/product click-throughs returned a service error or the generic Amazon landing page; Nykaa returned Access Denied (403); a Blinkit search-result click-through previously resolved to an unrelated toothbrush; an exact BigBasket search for L'Oréal refill shampoo returned no indexed match. These failures limit verification; they do not prove that the Indian market has no liquid shampoo refill pouches.
+
+Research limitation: We cannot yet compare one specific refill pouch against the Earth Rhythm bar by product identity, pack size, current listed price, price per wash, ratings, or packaging claims. Do not use the unverified search results as competitor or price evidence. Retail availability/pricing may also vary by location and date.
+
+Decision implication: The research does not support choosing the bar or refill format. For an existing Kesh King user concerned about hair fall, format acceptance, performance/trust, refill availability and repeat behavior remain unknown. Next public check, if resumed: access one named retailer using a specified delivery area and record a live product page, exact pouch format, size, seller, date, price and discount. Compare price per wash only if product yields are comparable and documented.
+
+Searches attempted included:
+- https://www.google.com/search?q=India+shampoo+refill+pouch+500ml+official+retailer+price+L%27Oreal+Paris
+- https://www.google.com/search?q=site%3Abigbasket.com%2Fpd%2F+%22shampoo+refill+pouch%22+India
+- https://www.google.com/search?q=India+Dove+shampoo+refill+pouch+500ml+price+BigBasket+product
+- https://www.google.com/search?q=%22L%27Oreal+Paris+Total+Repair+5+Shampoo+Refill+Pouch%22+500ml+India
+- https://www.google.com/search?q=India+%22shampoo+refill+pouch%22+%22ml%22+price+retailer+-sachet
+- https://www.google.com/search?q=Sunsilk+shampoo+refill+pouch+650ml+India+price+BigBasket
+- https://www.google.com/search?q=site%3Abigbasket.com+%22refill%22+%22shampoo%22+L%27Oreal+500
