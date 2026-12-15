@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A small SPUR experiment for testing what evidence supports an early product decision.">
+  <title>SPUR — Decision experiment</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #303832;
+      --muted: #68716b;
+      --paper: #f7f5ef;
+      --card: #fffefa;
+      --line: #e2e2d9;
+      --accent: #64869a;
+      --accent-dark: #49697d;
+      --accent-soft: #edf3f6;
+      --focus: #49697d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    main {
+      width: min(100% - 2rem, 960px);
+      margin: 0 auto;
+      padding: 2.5rem 0 4rem;
+    }
+
+    header { margin-bottom: 1.5rem; }
+    header > p:not(.eyebrow) { max-width: 62ch; font-size: 1.05rem; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.25; }
+    h1 { margin: .25rem 0 .55rem; color: var(--ink); font-size: clamp(2.35rem, 5vw, 3.55rem); letter-spacing: -.035em; }
+    h2 { margin: 0 0 .55rem; color: var(--ink); font-size: 1.55rem; }
+    h3 { margin: 0 0 .4rem; font-size: 1.18rem; }
+    p { margin: .4rem 0 .8rem; }
+    a { color: var(--accent-dark); text-underline-offset: .18em; }
+    button, input, select, textarea { font: inherit; }
+    button {
+      min-height: 2.75rem;
+      padding: .55rem .9rem;
+      border: 1px solid var(--accent);
+      border-radius: .4rem;
+      background: var(--accent);
+      color: white;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button.secondary { background: white; color: var(--accent-dark); }
+    button.remove { min-height: 2.25rem; padding: .3rem .65rem; background: white; color: var(--muted); border-color: var(--line); }
+    button:hover { filter: brightness(.94); }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .eyebrow { color: var(--accent-dark); font-size: .78rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .muted, .hint { color: var(--muted); }
+    .notice { max-width: 82ch; margin-top: 1.15rem; padding: .9rem 1.1rem; border: 1px solid #dfe7ea; border-left: 3px solid #9abbd0; border-radius: .45rem; background: #f4f8fa; }
+    .card { margin-top: 1.15rem; padding: 1.5rem; border: 1px solid var(--line); border-top: 3px solid #9abbd0; border-radius: .55rem; background: var(--card); box-shadow: 0 4px 14px rgb(48 56 50 / 3%); }
+    .hint { max-width: 78ch; margin: 0 0 1.1rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.1rem 1.25rem; }
+    .field { display: grid; align-content: start; gap: .4rem; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    label, legend { color: #414a43; font-weight: 650; line-height: 1.4; }
+    input, select, textarea {
+      width: 100%;
+      min-height: 2.8rem;
+      padding: .6rem .75rem;
+      border: 1px solid #cfd7d8;
+      border-radius: .35rem;
+      background: #fff;
+      color: var(--ink);
+    }
+    input, select { line-height: 1.35; }
+    textarea { min-height: 6rem; line-height: 1.55; resize: vertical; }
+    fieldset { margin: 0; padding: 0; border: 0; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; margin-top: 1rem; }
+    .evidence-list { display: grid; gap: .8rem; margin-top: 1.1rem; }
+    .evidence-item { padding: 1rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--card); }
+    .evidence-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+    .tag { display: inline-block; padding: .15rem .6rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent-dark); font-size: .84rem; font-weight: 650; }
+    .empty { padding: .9rem 1rem; border: 1px dashed #c5d3d9; border-radius: .4rem; background: #f8fafb; color: var(--muted); }
+    .prompt-box { min-height: 9rem; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9rem; }
+    .review { margin-top: 1rem; padding: .9rem 1rem; border: 1px solid #d8e3e8; border-radius: .4rem; background: var(--accent-soft); }
+    .status { min-height: 1.5rem; color: var(--accent-dark); }
+    footer { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1rem; color: var(--muted); font-size: .92rem; }
+
+    @media (max-width: 620px) {
+      main { width: min(100% - 1.2rem, 960px); padding-top: 1.25rem; }
+      .grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .card { padding: 1rem; }
+      .evidence-heading { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="./index.html">← SPUR home</a>
+      <p class="eyebrow">Small research experiment</p>
+      <h1>One idea. One decision.</h1>
+      <p>Test what information is useful before building a full concept scorecard.</p>
+      <div class="notice">
+        <strong>Working hypothesis:</strong> four evidence topics may not cover the factors that determine a product team's next decision. This canvas is a prototype, not a validated framework. It contains no product or market claims.
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="context-heading">
+      <h2 id="context-heading">1. Name the decision</h2>
+      <p class="hint">A decision-support tool should start with the choice and timing, not assume every team needs the same score.</p>
+      <div class="grid">
+        <div class="field">
+          <label for="concept">Concept (working name)</label>
+          <input id="concept" value="Hypothetical: refillable facial cleanser" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="stage">Decision stage</label>
+          <select id="stage">
+            <option>Decide whether to research the opportunity</option>
+            <option selected>Decide whether to run a consumer test</option>
+            <option>Decide whether to develop a prototype</option>
+            <option>Decide whether to pilot or launch</option>
+            <option>Other / not sure yet</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="decision">What decision question should the evidence help answer?</label>
+          <textarea id="decision">What must we learn before deciding whether to fund a small consumer test?</textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="evidence-heading">
+      <h2 id="evidence-heading">2. Add evidence, not scores</h2>
+      <p class="hint">Record one specific claim at a time in your own words. Public access does not automatically grant reuse rights. A company claim, a survey response, and an observed purchase are different kinds of evidence.</p>
+      <form id="evidence-form">
+        <div class="grid">
+          <div class="field full">
+            <label for="claim">What does the source say or show?</label>
+            <textarea id="claim" required placeholder="One concise, source-checkable claim"></textarea>
+          </div>
+          <div class="field">
+            <label for="area">Information area</label>
+            <select id="area">
+              <optgroup label="Current four">
+                <option>Consumer demand</option>
+                <option>Commercial / profitability</option>
+                <option>Competitive positioning</option>
+                <option>Environmental indicators</option>
+              </optgroup>
+              <optgroup label="Candidate decision factors to test">
+                <option>Product performance / technical feasibility</option>
+                <option>Safety / regulatory / claims</option>
+                <option>Manufacturing / supply / operations</option>
+                <option>Strategic fit / portfolio</option>
+                <option>Other / unknown</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="field">
+            <label for="kind">Evidence kind</label>
+            <select id="kind">
+              <option>Observed outcome / measurement</option>
+              <option>Survey or stated preference</option>
+              <option>Company or brand claim</option>
+              <option>Estimate / model</option>
+              <option>Researcher assumption</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="source">Public source URL or citation</label>
+            <input id="source" type="text" required placeholder="URL, report title, page, or dataset">
+          </div>
+          <div class="field">
+            <label for="captured">Date checked (optional)</label>
+            <input id="captured" type="date">
+          </div>
+          <div class="field full">
+            <label for="limit">What can’t this evidence tell us?</label>
+            <textarea id="limit" required placeholder="For example: intended purchase is not an observed sale; a brand claim is not independently verified."></textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit">Add evidence item</button>
+          <button class="secondary" id="clear-form" type="reset">Clear fields</button>
+        </div>
+      </form>
+      <div id="evidence-list" class="evidence-list" aria-live="polite">
+        <p class="empty">No evidence added. No assumptions will be filled in for you.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="next-heading">
+      <h2 id="next-heading">3. What is still decision-critical?</h2>
+      <p class="hint">This is deliberately not an automatic winner or recommendation. Note the unknown that could change the next step.</p>
+      <div class="grid">
+        <div class="field">
+          <label for="unknown">Most important missing information</label>
+          <textarea id="unknown" placeholder="What would you need to know before acting?"></textarea>
+        </div>
+        <div class="field">
+          <label for="test">Smallest useful next test</label>
+          <textarea id="test" placeholder="What low-cost check could reduce that uncertainty?"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="ai-heading">
+      <h2 id="ai-heading">4. Optional: test a bounded AI assist</h2>
+      <p class="hint">Generate a prompt that asks an AI to organize only the evidence you entered, identify gaps, and avoid predicting success. Nothing is sent automatically.</p>
+      <div class="actions">
+        <button id="make-prompt" type="button">Build evidence-review prompt</button>
+        <button class="secondary" id="download" type="button">Download experiment notes</button>
+      </div>
+      <p id="prompt-status" class="status" role="status"></p>
+      <div class="field">
+        <label for="prompt">Prompt to copy into an AI tool you are allowed to use</label>
+        <textarea id="prompt" class="prompt-box" readonly placeholder="Add evidence, then build the prompt."></textarea>
+      </div>
+      <div class="field" style="margin-top: 1rem">
+        <label for="ai-output">Paste AI output here to review it (optional; kept only in this page)</label>
+        <textarea id="ai-output" placeholder="Check whether each factual statement maps to an evidence item."></textarea>
+      </div>
+      <fieldset class="review">
+        <legend>Review checklist</legend>
+        <label><input id="review-sources" type="checkbox" style="width:auto;min-height:auto"> Every factual statement is traceable to an entered source</label><br>
+        <label><input id="review-gaps" type="checkbox" style="width:auto;min-height:auto"> It distinguishes evidence from assumption and names important gaps</label><br>
+        <label><input id="review-prediction" type="checkbox" style="width:auto;min-height:auto"> It avoids claiming purchase, profitability, or environmental impact without evidence</label>
+      </fieldset>
+    </section>
+
+    <footer>
+      <p><strong>Experiment boundary:</strong> this page has no AI connection, external requests, or persistent storage. Do not enter confidential company information or personal data. AI output is interpretation, not evidence.</p>
+      <p>Research question: does a decision-stage canvas reveal more useful missing information than a four-topic assessment alone?</p>
+    </footer>
+  </main>
+
+  <script>
+    const evidence = [];
+    const form = document.querySelector("#evidence-form");
+    const list = document.querySelector("#evidence-list");
+    const promptField = document.querySelector("#prompt");
+    const status = document.querySelector("#prompt-status");
+
+    function renderEvidence() {
+      list.replaceChildren();
+      if (evidence.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty";
+        empty.textContent = "No evidence added. No assumptions will be filled in for you.";
+        list.append(empty);
+        return;
+      }
+
+      evidence.forEach((item, index) => {
+        const article = document.createElement("article");
+        article.className = "evidence-item";
+        const heading = document.createElement("div");
+        heading.className = "evidence-heading";
+        const details = document.createElement("div");
+        const title = document.createElement("h3");
+        title.textContent = item.area;
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = item.kind;
+        const claim = document.createElement("p");
+        claim.textContent = item.claim;
+        const source = document.createElement("p");
+        source.className = "muted";
+        source.textContent = `Source: ${item.source}${item.captured ? ` · checked ${item.captured}` : ""}`;
+        const limitation = document.createElement("p");
+        limitation.textContent = `Limitation: ${item.limit}`;
+        const remove = document.createElement("button");
+        remove.className = "remove";
+        remove.type = "button";
+        remove.textContent = "Remove";
+        remove.setAttribute("aria-label", `Remove evidence item ${index + 1}`);
+        remove.addEventListener("click", () => {
+          evidence.splice(index, 1);
+          renderEvidence();
+        });
+        details.append(title, tag, claim, source, limitation);
+        heading.append(details, remove);
+        article.append(heading);
+        list.append(article);
+      });
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      evidence.push({
+        claim: document.querySelector("#claim").value.trim(),
+        area: document.querySelector("#area").value,
+        kind: document.querySelector("#kind").value,
+        source: document.querySelector("#source").value.trim(),
+        captured: document.querySelector("#captured").value,
+        limit: document.querySelector("#limit").value.trim()
+      });
+      form.reset();
+      renderEvidence();
+      document.querySelector("#claim").focus();
+    });
+
+    document.querySelector("#make-prompt").addEventListener("click", () => {
+      const concept = document.querySelector("#concept").value.trim() || "(not named)";
+      const decision = document.querySelector("#decision").value.trim() || "(not specified)";
+      const items = evidence.length
+        ? evidence.map((item, index) =>
+          `${index + 1}. Area: ${item.area}\n   Evidence kind: ${item.kind}\n   Claim: ${item.claim}\n   Source: ${item.source}${item.captured ? ` (checked ${item.captured})` : ""}\n   Limitation: ${item.limit}`
+        ).join("\n\n")
+        : "No evidence items have been entered.";
+      promptField.value = [
+        "You are helping structure an early product-innovation decision, not predict market success.",
+        "Use only the evidence items below. Do not add outside facts or turn assumptions into findings.",
+        "For every factual statement, cite the item number. If support is absent, say so.",
+        "Separate observed evidence, company claims, survey intention, estimates, and assumptions.",
+        "Identify contradictions, source limitations, and decision-critical unknowns.",
+        "Do not calculate profitability or environmental impact without appropriate inputs and boundaries.",
+        "Do not choose a winner. Suggest at most one low-cost next test, and explain which uncertainty it addresses.",
+        "",
+        `Concept: ${concept}`,
+        `Decision question: ${decision}`,
+        `Decision stage: ${document.querySelector("#stage").value}`,
+        "",
+        "Evidence items:",
+        items,
+        "",
+        `Researcher-named unknown: ${document.querySelector("#unknown").value.trim() || "(none entered)"}`,
+        `Researcher-named next test: ${document.querySelector("#test").value.trim() || "(none entered)"}`,
+        "",
+        "Return: (1) evidence-grounded observations with item citations, (2) gaps and limitations, (3) the single most decision-relevant unknown, (4) a cautious next-test suggestion. Label every inference."
+      ].join("\n");
+      promptField.focus();
+      promptField.select();
+      status.textContent = "Prompt is ready and selected. Copy it manually; this page does not send data anywhere.";
+    });
+
+    document.querySelector("#clear-form").addEventListener("click", () => {
+      setTimeout(() => document.querySelector("#claim").focus(), 0);
+    });
+
+    document.querySelector("#download").addEventListener("click", () => {
+      const lines = [
+        "SPUR — One idea, one decision experiment",
+        `Concept: ${document.querySelector("#concept").value.trim() || "(not named)"}`,
+        `Stage: ${document.querySelector("#stage").value}`,
+        `Decision: ${document.querySelector("#decision").value.trim() || "(not specified)"}`,
+        "",
+        "Evidence items:",
+        ...(evidence.length ? evidence.map((item, index) =>
+          `${index + 1}. [${item.area}; ${item.kind}] ${item.claim}\n   Source: ${item.source}${item.captured ? ` (checked ${item.captured})` : ""}\n   Limitation: ${item.limit}`
+        ) : ["None entered."]),
+        "",
+        `Missing information: ${document.querySelector("#unknown").value.trim() || "(not entered)"}`,
+        `Next test: ${document.querySelector("#test").value.trim() || "(not entered)"}`,
+        "",
+        "AI output (interpretation, not evidence):",
+        document.querySelector("#ai-output").value.trim() || "(none entered)",
+        "",
+        "AI output review:",
+        `Traceable to sources: ${document.querySelector("#review-sources").checked ? "yes" : "not checked"}`,
+        `Separates evidence and names gaps: ${document.querySelector("#review-gaps").checked ? "yes" : "not checked"}`,
+        `Avoids unsupported outcome claims: ${document.querySelector("#review-prediction").checked ? "yes" : "not checked"}`,
+        "",
+        "Boundary: exploratory research only; no prediction or validated score."
+      ];
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "spur-decision-experiment.txt";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      status.textContent = "Export requested. Check your browser downloads.";
+    });
+  </script>
+</body>
+</html>
